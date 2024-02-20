@@ -72,6 +72,14 @@ curl --location 'https://graph.microsoft.com/v1.0/users/{SENDER_EMAIL_ADDRESS}/s
   "saveToSentItems": "false"
 }'
 ```
+
+### Come leggere i messaggi di un utente
+```curl
+curl --location 'https://graph.microsoft.com/v1.0/users/{YOUR_TARGET_EMAIL_ADDRESS}/messages' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer {YOUR_ACCESS_TOKEN_JWT}'
+```
+
 Quest EndPoint ritornerà un codice 202 se la mail viene mandata correttamente
 NOTA: il body di questa richiesta sarà vuoto e solo in caso di errori conterrà eventuali messaggi
 
