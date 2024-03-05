@@ -668,3 +668,99 @@ Quest EndPoint ritornerà un array json contentente tutti i messaggi del utente,
     "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/job@sit-web.it/messages?%24top=10&%24skip=10"
 }
 ```
+
+### Come leggere l'ultimo messaggio di un utente
+```curl
+curl --location 'https://graph.microsoft.com/v1.0/users/{YOUR_TARGET_EMAIL_ADDRESS}/mailFolders/inbox/messages?%24filter%3DreceivedDateTime+ge+2024-03-05T08%3A04%3A58Z%24orderby%3DreceivedDateTime+desc%26%24top%3D1' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer {YOUR_ACCESS_TOKEN_JWT}'
+```
+
+Quest EndPoint ritornerà un array json contentente tutti i messaggi ricevuti dopo quello specifico tempo, come da esempio sottostante:
+
+```json
+{
+  "@odata.etag" : "W/\"CQAAABYAAAAGu/CdwT8kRqVxPazNnEi9AATH0aff\"",
+  "id" : "AAMkADM2OTFlNTg4LWQ4ZjUtNDdjZS1iMjY5LTM4ZDA1MDMxZTUwOQBGAAAAAACeMdfyff5GQKWopD0RC5kmBwAGu-CdwT8kRqVxPazNnEi9AAAAAAEMAAAGu-CdwT8kRqVxPazNnEi9AATJ2-e_AAA=",
+  "createdDateTime" : "2024-03-05T08:44:01Z",
+  "lastModifiedDateTime" : "2024-03-05T08:44:03Z",
+  "changeKey" : "CQAAABYAAAAGu/CdwT8kRqVxPazNnEi9AATH0aff",
+  "categories" : [ ],
+  "receivedDateTime" : "2024-03-05T08:44:02Z",
+  "sentDateTime" : "2024-03-05T08:44:00Z",
+  "hasAttachments" : false,
+  "internetMessageId" : "<DB4P250MB1008A1B38166625E57FC37A49D222@DB4P250MB1008.EURP250.PROD.OUTLOOK.COM>",
+  "subject" : "EUREKA",
+  "bodyPreview" : "un piccolo passo per l'uomo un grande passo per l'umanità.",
+  "importance" : "normal",
+  "parentFolderId" : "AQMkADM2OTFlNTg4AC1kOGY1LTQ3Y2UtYjI2OS0zOGQwNTAzMWU1MDkALgAAA54x1-J9-kZApaikPRELmSYBAAa78J3BPyRGpXE9rM2cSL0AAAIBDAAAAA==",
+  "conversationId" : "AAQkADM2OTFlNTg4LWQ4ZjUtNDdjZS1iMjY5LTM4ZDA1MDMxZTUwOQAQAOMR_IjaQfxGkAkVuOwQ-Wk=",
+  "conversationIndex" : "AQHabtlE4xH4iNpB/EaQCRW47BD9aQ==",
+  "isDeliveryReceiptRequested" : false,
+  "isReadReceiptRequested" : false,
+  "isRead" : false,
+  "isDraft" : false,
+  "webLink" : "https://outlook.office365.com/owa/?ItemID=AAMkADM2OTFlNTg4LWQ4ZjUtNDdjZS1iMjY5LTM4ZDA1MDMxZTUwOQBGAAAAAACeMdfyff5GQKWopD0RC5kmBwAGu%2FCdwT8kRqVxPazNnEi9AAAAAAEMAAAGu%2FCdwT8kRqVxPazNnEi9AATJ2%2Fe%2BAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+  "inferenceClassification" : "focused",
+  "body" : {
+    "contentType" : "text",
+    "content" : "un piccolo passo per l'uomo un grande passo per l'umanità."
+  },
+  "sender" : {
+    "emailAddress" : {
+      "name" : "job sit",
+      "address" : "job@sit-web.it"
+    }
+  },
+  "from" : {
+    "emailAddress" : {
+      "name" : "job sit",
+      "address" : "job@sit-web.it"
+    }
+  },
+  "toRecipients" : [ {
+    "emailAddress" : {
+      "name" : "job sit",
+      "address" : "job@sit-web.it"
+    }
+  } ],
+  "ccRecipients" : [ ],
+  "bccRecipients" : [ ],
+  "replyTo" : [ ],
+  "flag" : {
+    "flagStatus" : "notFlagged"
+  }
+}
+```
+
+# Configure Callbacks Events
+
+##Configurare gli URI di reindirizzamento:
+
+- specificare l'URL di richiamata (endpoint di notifica) a cui l'API Microsoft Graph invierà le notifiche.
+- Questa operazione in genere può essere eseguita nel portale di Azure durante la configurazione delle impostazioni di autenticazione dell'app.
+
+##Iscriviti agli eventi: 
+
+-utilizza l'API Microsoft Graph per creare un abbonamento per gli eventi desiderati (ad esempio, nuovi messaggi) e specifica l'URL di richiamata durante la creazione dell'abbonamento.
+
+##Crea una sottoscrizione del tuo URI di reindirizzamento per i tuoi eventi: 
+
+- utilizza il token di accesso per inviare una richiesta POST all'endpoint delle sottoscrizioni ( https://graph.microsoft.com/v1.0/subscriptions) con i dettagli della tua sottoscrizione.
+- ciò include la specifica della risorsa (ad esempio, /me/mailfolders/inbox/messages), l'URL dell'endpoint di notifica (l'URL dell'endpoint Flask) e altri parametri rilevanti.
+
+```curl
+curl -X POST "https://graph.microsoft.com/v1.0/subscriptions" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "changeType": "created",
+    "notificationUrl": "https://your-domain-app.com/callback",
+    "resource": "/me/mailfolders/inbox/messages",
+    "expirationDateTime": "2024-12-31T00:00:00Z",
+    "clientState": "secretClientValue"
+  }'
+```
+
+NOTA: Questo invierà ogni nuovo messaggio direttamente nel URI di callback che dovrà essere richiamata costantemente.
+
