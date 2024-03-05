@@ -751,7 +751,7 @@ Quest EndPoint ritornerà un array json contentente tutti i messaggi ricevuti do
 
 ```curl
 curl -X POST "https://graph.microsoft.com/v1.0/subscriptions" \
-  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Authorization: Bearer {YOUR_ACCESS_TOKEN_JWT}" \
   -H "Content-Type: application/json" \
   -d '{
     "changeType": "created",
