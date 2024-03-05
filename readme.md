@@ -740,7 +740,7 @@ Quest EndPoint ritornerà un array json contentente tutti i messaggi ricevuti do
 - specificare l'URL di richiamata (endpoint di notifica) a cui l'API Microsoft Graph invierà le notifiche.
 - Questa operazione in genere può essere eseguita nel portale di Azure durante la configurazione delle impostazioni di autenticazione dell'app.
 
-##Iscriviti agli eventi: 
+## Sottoscrizione degli eventi: 
 
 -utilizza l'API Microsoft Graph per creare un abbonamento per gli eventi desiderati (ad esempio, nuovi messaggi) e specifica l'URL di richiamata durante la creazione dell'abbonamento.
 
