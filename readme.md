@@ -735,7 +735,7 @@ Quest EndPoint ritornerà un array json contentente tutti i messaggi ricevuti do
 
 # Configure Callbacks Events
 
-##Configurare gli URI di reindirizzamento:
+## Configurare gli URI di reindirizzamento:
 
 - specificare l'URL di richiamata (endpoint di notifica) a cui l'API Microsoft Graph invierà le notifiche.
 - Questa operazione in genere può essere eseguita nel portale di Azure durante la configurazione delle impostazioni di autenticazione dell'app.
@@ -744,7 +744,7 @@ Quest EndPoint ritornerà un array json contentente tutti i messaggi ricevuti do
 
 -utilizza l'API Microsoft Graph per creare un abbonamento per gli eventi desiderati (ad esempio, nuovi messaggi) e specifica l'URL di richiamata durante la creazione dell'abbonamento.
 
-##Crea una sottoscrizione del tuo URI di reindirizzamento per i tuoi eventi: 
+## Crea una sottoscrizione del tuo URI di reindirizzamento per i tuoi eventi: 
 
 - utilizza il token di accesso per inviare una richiesta POST all'endpoint delle sottoscrizioni ( https://graph.microsoft.com/v1.0/subscriptions) con i dettagli della tua sottoscrizione.
 - ciò include la specifica della risorsa (ad esempio, /me/mailfolders/inbox/messages), l'URL dell'endpoint di notifica (l'URL dell'endpoint Flask) e altri parametri rilevanti.
