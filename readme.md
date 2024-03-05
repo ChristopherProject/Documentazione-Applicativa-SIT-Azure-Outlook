@@ -762,5 +762,5 @@ curl -X POST "https://graph.microsoft.com/v1.0/subscriptions" \
   }'
 ```
 
-NOTA: Questo invierà ogni nuovo messaggio direttamente nel URI di callback che dovrà essere richiamata costantemente.
+NOTA: Questo invierà una notifica direttamente nel URI di callback ogni volta che riceverete un nuovo messaggio.
 
